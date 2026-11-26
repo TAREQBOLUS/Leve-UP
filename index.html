@@ -1,10 +1,9 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <title>tareq</title>
 
     <style>
@@ -17,20 +16,19 @@
         body {
             background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
             font-family: 'Cairo', sans-serif;
-
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        
+
         .header1 {
             background: linear-gradient(to right, navy, rgb(15, 15, 221));
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap; 
-            padding: 15px 5%; 
+            flex-wrap: wrap;
+            padding: 15px 5%;
             margin-bottom: 30px;
             gap: 15px;
         }
@@ -70,25 +68,25 @@
 
         .div1 {
             display: flex;
-            flex-wrap: wrap; 
+            flex-wrap: wrap;
             gap: 20px;
             justify-content: center;
-            align-items: stretch; 
+            align-items: stretch;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        .title1{
+        .title1 {
             text-align: center;
             padding: 10px 0px 40px 0px;
         }
 
         .card {
             background-color: #b4d0f5;
-            padding: 25px ;
+            padding: 25px;
             padding-left: 30px;
-            width: 100%; 
-            max-width: 350px; 
+            width: 100%;
+            max-width: 350px;
             min-height: 300px;
             border-radius: 15px;
             border-top: 5px solid #6366f1;
@@ -113,7 +111,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0px 6px 0px 6px;
+            padding: 0px 6px;
             font-size: 25px;
             margin-bottom: 15px;
         }
@@ -135,19 +133,152 @@
             margin-top: 8px;
         }
 
-        .buttons-box button {
-            flex: 1;
-            padding: 8px;
+        .buttons-box button,
+        .btn-primary,
+        .btn-secondary {
+            padding: 10px 16px;
             border: none;
             border-radius: 8px;
             background-color: #6366f1;
             color: white;
             cursor: pointer;
             font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
         }
 
-        .buttons-box button:hover {
+        .buttons-box button {
+            flex: 1;
+            padding: 8px;
+        }
+
+        .buttons-box button:hover,
+        .btn-primary:hover {
             background-color: #4f46e5;
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        /* تنسيق الشاشة الداخلية للامتحان */
+        #exam-view {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 2px solid #6366f1;
+            border-radius: 15px;
+            padding: 25px 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .exam-header h2 {
+            color: #1e293b;
+            font-size: 24px;
+        }
+
+        .question-card {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            border-color: #6366f1;
+            background-color: #eef2ff;
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: #6366f1;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* ألوان التصحيح */
+        .option-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .option-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d;
+        }
+
+        .exam-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .result-pass {
+            background-color: #dcfce7;
+            border: 2px solid #16a34a;
+            color: #14532d;
+        }
+
+        .result-fail {
+            background-color: #fef3c7;
+            border: 2px solid #d97706;
+            color: #78350f;
         }
 
         footer {
@@ -162,7 +293,7 @@
                 justify-content: center;
                 text-align: center;
             }
-            
+
             .ul1 {
                 justify-content: center;
             }
@@ -170,6 +301,10 @@
             .ul1 a {
                 font-size: 16px;
                 padding: 6px 8px;
+            }
+
+            #exam-view {
+                padding: 18px;
             }
         }
     </style>
@@ -180,76 +315,332 @@
     <header class="header1">
         <nav>
             <ul class="ul1">
-                <li><a href="#">صفحة 1</a></li>
-                <li><a href="#">صفحة 2</a></li>
-                <li><a href="#">صفحة 3</a></li>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">المهارات الحياتية</a></li>
+                <li><a href="إمتحانات المستوى/الممارسة المهنية.html">الممارسة المهنية</a></li>
+                <li><a href="#">الأمن السيبراني </a></li>
+                <li><a href="#">تطوير مواقع</a></li>
+                <li><a href="#">الذكاء الإصطناعي</a></li>
+                <li><a href="#">الشبكات</a></li>
             </ul>
         </nav>
 
-        <img class="my_logo" src="img/Black_Modern_Finance_Logo__2_-removebg-preview.png" alt="شعار الموقع" title="شعار الموقع">
+        <img class="my_logo" src="images/Black_Modern_Finance_Logo__2_-removebg-preview.png" alt="شعار الموقع" title="شعار الموقع">
     </header>
 
     <main>
+        <!-- الواجهة الرئيسية: المواد والنماذج -->
+        <div id="home-view">
+            <div class="title1">
+                <span style="background-color: #6e70f8cb; padding: 5px 12px; border-radius: 20px; font-size: 18px; font-weight:600;">البوابة الرسمية للتدريب</span>
+                <h2 style="padding: 20px 20px 10px; font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
+                <p style="font-weight: 500;">استعد لاجتياز امتحانات المستوى في متطلبات كلية تدريب عمان (ATC) عبر نماذج تدريبية تحاكي الاختبارات الفعلية.</p>
+            </div>
 
-        <div class="title1">
-            <span style="background-color: #6365f1c6; padding: 5px; border-radius: 20px; font-size: 18px;">البوابة الرسمية للتدريب</span>
-            <h2 style="padding: 20px; padding-bottom: 10px; font-size: xx-large; ">اختر المادة ونموذج الامتحان</h2>
-            <p>استعد لاجتياز امتحانات المستوى في متطلبات الجامعة الإجبارية عبر نماذج تدريبية تحاكي الاختبارات الفعلية.</p>
+            <div class="div1">
+                <div class="card">
+                    <div>
+                        <div class="emo">💻</div>
+                        <h3>المهارات الرقمية</h3>
+                        <p>أساسيات الحاسوب، أنظمة التشغيل، شبكات الإنترنت، وأمن المعلومات وحزم التطبيقات.</p>
+                    </div>
+                    <div>
+                        <label><strong>اختر النموذج:</strong></label>
+                        <div class="buttons-box">
+                            <button type="button" onclick="openExam('المهارات الرقمية', 'النموذج الأول')">النموذج الأول</button>
+                            <button type="button" onclick="openExam('المهارات الرقمية', 'النموذج الثاني')">النموذج الثاني</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="emo">📚</div>
+                        <h3>اللغة العربية</h3>
+                        <p>قواعد الإملاء والنحو والصرف، الإعراب، الأخطاء الشائعة، ومهارات التعبير السليم.</p>
+                    </div>
+                    <div>
+                        <label><strong>اختر النموذج:</strong></label>
+                        <div class="buttons-box">
+                            <button type="button" onclick="openExam('اللغة العربية', 'النموذج الأول')">النموذج الأول</button>
+                            <button type="button" onclick="openExam('اللغة العربية', 'النموذج الثاني')">النموذج الثاني</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="emo">🌐</div>
+                        <h3>اللغة الإنجليزية</h3>
+                        <p>قواعد اللغة (Grammar)، القراءة الاستيعابية (Reading)، والمفردات الأساسية (Vocabulary).</p>
+                    </div>
+                    <div>
+                        <label><strong>اختر النموذج:</strong></label>
+                        <div class="buttons-box">
+                            <button type="button" onclick="openExam('اللغة الإنجليزية', 'النموذج الأول')">النموذج الأول</button>
+                            <button type="button" onclick="openExam('اللغة الإنجليزية', 'النموذج الثاني')">النموذج الثاني</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="div1">
-
-            <div class="card">
-                <div>
-                    <div class="emo">💻</div>
-                    <h3>المهارات الرقمية</h3>
-                    <p>أساسيات الحاسوب، أنظمة التشغيل، شبكات الإنترنت، وأمن المعلومات وحزم التطبيقات.</p>
-                </div>
-                <div>
-                    <label><strong>اختر النموذج:</strong></label>
-                    <div class="buttons-box">
-                        <button>النموذج الأول</button>
-                        <button>النموذج الثاني</button>
-                    </div>
-                </div>
+        <!-- الشاشة الداخلية للنموذج -->
+        <section id="exam-view" style="display: none;">
+            <div class="exam-header">
+                <h2 id="exam-title">عنوان النموذج</h2>
+                <button type="button" class="btn-secondary" onclick="showHome()">← العودة إلى المواد</button>
             </div>
 
-            <div class="card">
-                <div>
-                    <div class="emo">📚</div>
-                    <h3>اللغة العربية</h3>
-                    <p>قواعد الإمساك والنحو والصرف، الإعراب، الأخطاء الشائعة، ومهارات التعبير السليم.</p>
-                </div>
-                <div>
-                    <label><strong>اختر النموذج:</strong></label>
-                    <div class="buttons-box">
-                        <button>النموذج الأول</button>
-                        <button>النموذج الثاني</button>
-                    </div>
-                </div>
-            </div>
+            <form id="quiz-form" onsubmit="gradeExam(event)">
+                <div id="questions-container"></div>
 
-            <div class="card">
-                <div>
-                    <div class="emo">🌐</div>
-                    <h3>اللغة الإنجليزية</h3>
-                    <p>قواعد اللغة (Grammar)، القراءة الاستيعابية (Reading)، والمفردات الأساسية (Vocabulary).</p>
+                <div class="exam-actions">
+                    <button type="submit" class="btn-primary">تصحيح الاختبار وعرض النتيجة</button>
+                    <button type="button" class="btn-secondary" onclick="resetCurrentExam()">إعادة المحاولة</button>
                 </div>
-                <div>
-                    <label><strong>اختر النموذج:</strong></label>
-                    <div class="buttons-box">
-                        <button>النموذج الأول</button>
-                        <button>النموذج الثاني</button>
-                    </div>
-                </div>
-            </div>
+            </form>
 
-        </div>
+            <div id="result-box" class="result-box"></div>
+        </section>
     </main>
 
     <footer>
         <p>جميع الحقوق محفوظة © 2026</p>
     </footer>
 
+    <script>
+        // قاعدة أسئلة النماذج (يمكنك إضافة أو تعديل الأسئلة بسهولة لكل نموذج)
+        // correct: رقم الخيار الصحيح بدءاً من 0
+        const examsData = {
+            "المهارات الرقمية": {
+                "النموذج الأول": [
+                    {
+                        q: "أي من الأجهزة التالية يُعد من وحدات الإدخال في الحاسوب؟",
+                        options: ["الطابعة (Printer)", "الفأرة (Mouse)", "الشاشة (Monitor)", "السماعات (Speakers)"],
+                        correct: 1
+                    },
+                    {
+                        q: "ما الاختصار المستخدم لنسخ النص المحدد في نظام ويندوز؟",
+                        options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+                        correct: 2
+                    },
+                    {
+                        q: "أي نوع من الذاكرة يفقد بياناته بمجرد انقطاع التيار الكهربائي؟",
+                        options: ["القرص الصلب (HDD)", "ذاكرة القراءة فقط (ROM)", "ذاكرة الوصول العشوائي (RAM)", "ذاكرة الفلاش (USB)"],
+                        correct: 2
+                    }
+                ],
+                "النموذج الثاني": [
+                    {
+                        q: "ما الوظيفة الأساسية لجدار الحماية (Firewall)؟",
+                        options: ["تسريع سرعة الإنترنت", "مراقبة وحماية حركة البيانات في الشبكة", "تنظيف القرص الصلب", "ضغط الملفات الكبيرة"],
+                        correct: 1
+                    },
+                    {
+                        q: "أي برنامج من حزمة أوفيس يُستخدم لإنشاء الجداول الحسابية؟",
+                        options: ["Microsoft Word", "Microsoft PowerPoint", "Microsoft Excel", "Microsoft Access"],
+                        correct: 2
+                    },
+                    {
+                        q: "ما المقصود بالتصيد الإلكتروني (Phishing)؟",
+                        options: ["تحديث نظام التشغيل تلقائياً", "محاولة خداع المستخدم لسرقة بياناته الحساسة", "نسخ احتياطي للسحابة", "تشفير الملفات الشخصية"],
+                        correct: 1
+                    }
+                ]
+            },
+            "اللغة العربية": {
+                "النموذج الأول": [
+                    {
+                        q: "ما إعراب كلمة (المجتهدُ) في جملة: (نجحَ الطالبُ المجتهدُ)؟",
+                        options: ["فاعل مرفوع", "نعت (صفة) مرفوع وعلامة رفعه الضمة", "مفعول به منصوب", "خبر مرفوع"],
+                        correct: 1
+                    },
+                    {
+                        q: "أي الكلمات التالية همزتها همزة وصل؟",
+                        options: ["أحمد", "إسلام", "استخرج", "أخذ"],
+                        correct: 2
+                    },
+                    {
+                        q: "أي الجمل التالية مكتوبة بشكل صحيح لغوياً؟",
+                        options: ["إنّ المؤمنون إخوة", "إنّ المؤمنين إخوةٌ", "إنّ المؤمنين إخوةً", "إنّ المؤمنون إخوةً"],
+                        correct: 1
+                    }
+                ],
+                "النموذج الثاني": [
+                    {
+                        q: "اختر الكتابة الإملائية الصحيحة للكلمة في: (يجب أن _____ بالعمل مبكراً):",
+                        options: ["تبدء", "تبدأ", "تبدئ", "تبدا"],
+                        correct: 1
+                    },
+                    {
+                        q: "ما جمع كلمة (امرأة) في اللغة العربية؟",
+                        options: ["امرآت", "نساء", "مروءات", "مرايا"],
+                        correct: 1
+                    },
+                    {
+                        q: "الفعل (يكتبون) من الأفعال الخمسة، وعلامة رفعه هي:",
+                        options: ["الضمة الظاهرة", "الواو", "ثبوت النون", "الألف"],
+                        correct: 2
+                    }
+                ]
+            },
+            "اللغة الإنجليزية": {
+                "النموذج الأول": [
+                    {
+                        q: "She _____ to the college every morning.",
+                        options: ["go", "goes", "going", "gone"],
+                        correct: 1
+                    },
+                    {
+                        q: "They _____ studying English when I arrived.",
+                        options: ["was", "is", "were", "be"],
+                        correct: 2
+                    },
+                    {
+                        q: "Choose the correct plural form of 'child':",
+                        options: ["childs", "childes", "children", "childrens"],
+                        correct: 2
+                    }
+                ],
+                "النموذج الثاني": [
+                    {
+                        q: "What is the synonym of the word 'rapid'?",
+                        options: ["slow", "fast", "weak", "late"],
+                        correct: 1
+                    },
+                    {
+                        q: "If it rains tomorrow, we _____ stay at home.",
+                        options: ["will", "would", "did", "have"],
+                        correct: 0
+                    },
+                    {
+                        q: "This book is _____ than the one I read last week.",
+                        options: ["interesting", "more interesting", "most interesting", "interest"],
+                        correct: 1
+                    }
+                ]
+            }
+        };
+
+        let currentSubject = "";
+        let currentModel = "";
+
+        function openExam(subject, modelName) {
+            currentSubject = subject;
+            currentModel = modelName;
+
+            const homeView = document.getElementById("home-view");
+            const examView = document.getElementById("exam-view");
+            const examTitle = document.getElementById("exam-title");
+            const questionsContainer = document.getElementById("questions-container");
+            const resultBox = document.getElementById("result-box");
+
+            examTitle.textContent = `${subject} — ${modelName}`;
+            resultBox.style.display = "none";
+            resultBox.innerHTML = "";
+            questionsContainer.innerHTML = "";
+
+            const questions = (examsData[subject] && examsData[subject][modelName]) || [];
+
+            questions.forEach((item, qIndex) => {
+                const qCard = document.createElement("div");
+                qCard.className = "question-card";
+
+                const qTitle = document.createElement("div");
+                qTitle.className = "question-title";
+                qTitle.textContent = `${qIndex + 1}. ${item.q}`;
+                qCard.appendChild(qTitle);
+
+                const optionsList = document.createElement("div");
+                optionsList.className = "options-list";
+
+                item.options.forEach((optText, optIndex) => {
+                    const label = document.createElement("label");
+                    label.className = "option-label";
+                    label.id = `q${qIndex}_opt${optIndex}`;
+
+                    const radio = document.createElement("input");
+                    radio.type = "radio";
+                    radio.name = `question_${qIndex}`;
+                    radio.value = optIndex;
+
+                    const span = document.createElement("span");
+                    span.textContent = optText;
+
+                    label.appendChild(radio);
+                    label.appendChild(span);
+                    optionsList.appendChild(label);
+                });
+
+                qCard.appendChild(optionsList);
+                questionsContainer.appendChild(qCard);
+            });
+
+            homeView.style.display = "none";
+            examView.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function gradeExam(event) {
+            event.preventDefault();
+
+            const questions = (examsData[currentSubject] && examsData[currentSubject][currentModel]) || [];
+            if (questions.length === 0) return;
+
+            let score = 0;
+            let unanswered = 0;
+
+            questions.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="question_${qIndex}"]:checked`);
+
+                // إزالة أي تلوين سابق قبل إعادة الحساب
+                item.options.forEach((_, optIndex) => {
+                    const lbl = document.getElementById(`q${qIndex}_opt${optIndex}`);
+                    lbl.classList.remove("option-correct", "option-wrong");
+                });
+
+                // تمييز الإجابة الصحيحة بالأخضر دائماً
+                const correctLabel = document.getElementById(`q${qIndex}_opt${item.correct}`);
+                correctLabel.classList.add("option-correct");
+
+                if (!selected) {
+                    unanswered++;
+                } else {
+                    const chosenIndex = parseInt(selected.value, 10);
+                    if (chosenIndex === item.correct) {
+                        score++;
+                    } else {
+                        const wrongLabel = document.getElementById(`q${qIndex}_opt${chosenIndex}`);
+                        wrongLabel.classList.add("option-wrong");
+                    }
+                }
+            });
+
+            const total = questions.length;
+            const percentage = Math.round((score / total) * 100);
+            const resultBox = document.getElementById("result-box");
+
+            resultBox.className = "result-box " + (percentage >= 50 ? "result-pass" : "result-fail");
+            resultBox.innerHTML = `
+                نتيجتك: ${score} من ${total} (${percentage}%)
+                ${unanswered > 0 ? `<div style="font-size: 14px; font-weight: 500; margin-top: 6px;">ملاحظة: يوجد ${unanswered} سؤال لم تقم بالإجابة عنه.</div>` : ""}
+            `;
+            resultBox.style.display = "block";
+            resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function resetCurrentExam() {
+            if (currentSubject && currentModel) {
+                openExam(currentSubject, currentModel);
+            }
+        }
+
+        function showHome() {
+            document.getElementById("exam-view").style.display = "none";
+            document.getElementById("home-view").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
 </body>
 </html>
