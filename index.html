@@ -21,49 +21,135 @@
             flex-direction: column;
         }
 
-        .header1 {
+        .header1,
+        footer {
             background: linear-gradient(to right, navy, rgb(15, 15, 221));
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            color: #ffffff;
+        }
+
+        .header1 {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            padding: 15px 5%;
+            padding: 12px 5%;
             margin-bottom: 30px;
-            gap: 15px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
         }
 
         .my_logo {
-            width: 120px;
+            width: 105px;
             height: auto;
             border-radius: 50px;
+            display: block;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 20px;
+            cursor: pointer;
+            font-family: inherit;
         }
 
         .ul1 {
             display: flex;
+            align-items: center;
             list-style: none;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 6px;
         }
 
-        .ul1 a {
+        .ul1 > li {
+            position: relative;
+        }
+
+        .ul1 a,
+        .dropdown-btn {
             text-decoration: none;
-            font-weight: 400;
-            font-size: 18px;
+            font-weight: 600;
+            font-size: 16px;
             color: #ffffff;
-            border-radius: 10px;
-            padding: 8px 12px;
-            transition: background-color 0.3s ease;
-            display: inline-block;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            transition: background-color 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
         }
 
-        .ul1 a:hover {
+        .ul1 a:hover,
+        .dropdown:hover .dropdown-btn,
+        .dropdown.open .dropdown-btn {
             background-color: #f0a80de7;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            min-width: 210px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+            padding: 8px;
+            list-style: none;
+            z-index: 200;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 0;
+            left: 0;
+            height: 10px;
+        }
+
+        .dropdown:hover .dropdown-menu,
+        .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            color: #1e293b;
+            font-size: 15px;
+            width: 100%;
+            justify-content: flex-start;
+            padding: 9px 12px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #eef2ff;
+            color: #4f46e5;
         }
 
         main {
             flex: 1;
             padding: 0 15px 40px;
+        }
+
+        .title1 {
+            text-align: center;
+            padding: 10px 0 40px;
         }
 
         .div1 {
@@ -76,23 +162,15 @@
             margin: 0 auto;
         }
 
-        .title1 {
-            text-align: center;
-            padding: 10px 0px 40px 0px;
-        }
-
         .card {
             background-color: #b4d0f5;
-            padding: 25px;
-            padding-left: 30px;
+            padding: 25px 25px 25px 30px;
             width: 100%;
             max-width: 350px;
             min-height: 300px;
             border-radius: 15px;
-            border-top: 5px solid #6366f1;
-            border-right: 2px solid #6366f1;
-            border-bottom: 2px solid #6366f1;
-            border-left: 2px solid #6366f1;
+            border: 2px solid #6366f1;
+            border-top-width: 5px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
             transition: box-shadow 0.3s ease-in-out, transform 0.3s ease;
             display: flex;
@@ -111,7 +189,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0px 6px;
+            padding: 0 6px;
             font-size: 25px;
             margin-bottom: 15px;
         }
@@ -133,19 +211,21 @@
             margin-top: 8px;
         }
 
-        .buttons-box button,
-        .btn-primary,
-        .btn-secondary {
-            padding: 10px 16px;
+        button {
             border: none;
             border-radius: 8px;
-            background-color: #6366f1;
-            color: white;
+            color: #ffffff;
             cursor: pointer;
             font-family: inherit;
             font-size: 15px;
             font-weight: 600;
+            padding: 10px 16px;
             transition: background-color 0.2s ease;
+        }
+
+        .btn-primary,
+        .buttons-box button {
+            background-color: #6366f1;
         }
 
         .buttons-box button {
@@ -153,8 +233,8 @@
             padding: 8px;
         }
 
-        .buttons-box button:hover,
-        .btn-primary:hover {
+        .btn-primary:hover,
+        .buttons-box button:hover {
             background-color: #4f46e5;
         }
 
@@ -166,8 +246,8 @@
             background-color: #475569;
         }
 
-        /* تنسيق الشاشة الداخلية للامتحان */
         #exam-view {
+            display: none;
             max-width: 850px;
             margin: 0 auto;
             background-color: #ffffff;
@@ -238,7 +318,6 @@
             cursor: pointer;
         }
 
-        /* ألوان التصحيح */
         .option-correct {
             background-color: #dcfce7 !important;
             border-color: #16a34a !important;
@@ -260,13 +339,13 @@
         }
 
         .result-box {
+            display: none;
             margin-top: 22px;
             padding: 18px;
             border-radius: 12px;
             text-align: center;
             font-size: 19px;
             font-weight: 700;
-            display: none;
         }
 
         .result-pass {
@@ -282,25 +361,59 @@
         }
 
         footer {
-            background: linear-gradient(to right, navy, rgb(15, 15, 221));
             padding: 20px;
             text-align: center;
-            color: white;
         }
 
-        @media (max-width: 600px) {
-            .header1 {
-                justify-content: center;
-                text-align: center;
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: inline-block;
             }
 
             .ul1 {
-                justify-content: center;
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: navy;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 5%;
+                gap: 6px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
             }
 
-            .ul1 a {
-                font-size: 16px;
-                padding: 6px 8px;
+            .ul1.show {
+                display: flex;
+            }
+
+            .ul1 > li > a,
+            .dropdown-btn {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background-color: rgba(255, 255, 255, 0.08);
+                margin-top: 4px;
+                padding: 4px 10px;
+            }
+
+            .dropdown-menu::before {
+                display: none;
+            }
+
+            .dropdown-menu li a {
+                color: #f8fafc;
+            }
+
+            .dropdown-menu li a:hover {
+                background-color: #f0a80de7;
+                color: #ffffff;
             }
 
             #exam-view {
@@ -313,80 +426,45 @@
 <body>
 
     <header class="header1">
-        <nav>
-            <ul class="ul1">
-                <li><a href="#">الرئيسية</a></li>
-                <li><a href="#">المهارات الحياتية</a></li>
-                <li><a href="إمتحانات المستوى/الممارسة المهنية.html">الممارسة المهنية</a></li>
-                <li><a href="#">الأمن السيبراني </a></li>
-                <li><a href="#">تطوير مواقع</a></li>
-                <li><a href="#">الذكاء الإصطناعي</a></li>
-                <li><a href="#">الشبكات</a></li>
-            </ul>
-        </nav>
+        <div class="header-right">
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">☰</button>
+            <nav>
+                <ul class="ul1" id="nav-menu">
+                    <li><a href="#" onclick="showHome(); closeMenus(); return false;">الرئيسية</a></li>
+                    <li><a href="#" onclick="showHome(); closeMenus(); return false;">امتحانات المستوى</a></li>
+                    <li class="dropdown" id="subjects-dropdown">
+                        <button type="button" class="dropdown-btn" onclick="toggleDropdown(event)">
+                            <span>المواد والتخصصات</span>
+                            <span>▾</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" onclick="closeMenus(); return false;">المهارات الحياتية</a></li>
+                            <li><a href="إمتحانات المستوى/الممارسة المهنية.html">الممارسة المهنية</a></li>
+                            <li><a href="#" onclick="closeMenus(); return false;">الأمن السيبراني</a></li>
+                            <li><a href="#" onclick="closeMenus(); return false;">تطوير مواقع</a></li>
+                            <li><a href="#" onclick="closeMenus(); return false;">الذكاء الاصطناعي</a></li>
+                            <li><a href="#" onclick="closeMenus(); return false;">الشبكات</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
 
-        <img class="my_logo" src="images/Black_Modern_Finance_Logo__2_-removebg-preview.png" alt="شعار الموقع" title="شعار الموقع">
+        <img class="my_logo" src="img/Black_Modern_Finance_Logo__2_-removebg-preview.png" alt="شعار الموقع" title="شعار الموقع">
     </header>
 
     <main>
-        <!-- الواجهة الرئيسية: المواد والنماذج -->
         <div id="home-view">
             <div class="title1">
-                <span style="background-color: #6e70f8cb; padding: 5px 12px; border-radius: 20px; font-size: 18px; font-weight:600;">البوابة الرسمية للتدريب</span>
+                <span style="background-color: #6e70f8cb; padding: 5px 12px; border-radius: 20px; font-size: 18px; font-weight:600;">امتحانات المستوى</span>
                 <h2 style="padding: 20px 20px 10px; font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
                 <p style="font-weight: 500;">استعد لاجتياز امتحانات المستوى في متطلبات كلية تدريب عمان (ATC) عبر نماذج تدريبية تحاكي الاختبارات الفعلية.</p>
             </div>
 
-            <div class="div1">
-                <div class="card">
-                    <div>
-                        <div class="emo">💻</div>
-                        <h3>المهارات الرقمية</h3>
-                        <p>أساسيات الحاسوب، أنظمة التشغيل، شبكات الإنترنت، وأمن المعلومات وحزم التطبيقات.</p>
-                    </div>
-                    <div>
-                        <label><strong>اختر النموذج:</strong></label>
-                        <div class="buttons-box">
-                            <button type="button" onclick="openExam('المهارات الرقمية', 'النموذج الأول')">النموذج الأول</button>
-                            <button type="button" onclick="openExam('المهارات الرقمية', 'النموذج الثاني')">النموذج الثاني</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div>
-                        <div class="emo">📚</div>
-                        <h3>اللغة العربية</h3>
-                        <p>قواعد الإملاء والنحو والصرف، الإعراب، الأخطاء الشائعة، ومهارات التعبير السليم.</p>
-                    </div>
-                    <div>
-                        <label><strong>اختر النموذج:</strong></label>
-                        <div class="buttons-box">
-                            <button type="button" onclick="openExam('اللغة العربية', 'النموذج الأول')">النموذج الأول</button>
-                            <button type="button" onclick="openExam('اللغة العربية', 'النموذج الثاني')">النموذج الثاني</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div>
-                        <div class="emo">🌐</div>
-                        <h3>اللغة الإنجليزية</h3>
-                        <p>قواعد اللغة (Grammar)، القراءة الاستيعابية (Reading)، والمفردات الأساسية (Vocabulary).</p>
-                    </div>
-                    <div>
-                        <label><strong>اختر النموذج:</strong></label>
-                        <div class="buttons-box">
-                            <button type="button" onclick="openExam('اللغة الإنجليزية', 'النموذج الأول')">النموذج الأول</button>
-                            <button type="button" onclick="openExam('اللغة الإنجليزية', 'النموذج الثاني')">النموذج الثاني</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="div1" id="cards-container"></div>
         </div>
 
-        <!-- الشاشة الداخلية للنموذج -->
-        <section id="exam-view" style="display: none;">
+        <section id="exam-view">
             <div class="exam-header">
                 <h2 id="exam-title">عنوان النموذج</h2>
                 <button type="button" class="btn-secondary" onclick="showHome()">← العودة إلى المواد</button>
@@ -406,176 +484,208 @@
     </main>
 
     <footer>
-        <p>جميع الحقوق محفوظة © 2026</p>
+        <p>كلية تدريب عمان ATC</p>
     </footer>
 
     <script>
-        // قاعدة أسئلة النماذج (يمكنك إضافة أو تعديل الأسئلة بسهولة لكل نموذج)
-        // correct: رقم الخيار الصحيح بدءاً من 0
+        const navMenu = document.getElementById("nav-menu");
+        const dropdown = document.getElementById("subjects-dropdown");
+        const homeView = document.getElementById("home-view");
+        const examView = document.getElementById("exam-view");
+        const cardsContainer = document.getElementById("cards-container");
+        const questionsContainer = document.getElementById("questions-container");
+        const resultBox = document.getElementById("result-box");
+
+        function toggleMobileMenu() {
+            navMenu.classList.toggle("show");
+        }
+
+        function toggleDropdown(event) {
+            event.stopPropagation();
+            dropdown.classList.toggle("open");
+        }
+
+        function closeMenus() {
+            navMenu.classList.remove("show");
+            dropdown.classList.remove("open");
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!dropdown.contains(e.target)) dropdown.classList.remove("open");
+        });
+
         const examsData = {
             "المهارات الرقمية": {
-                "النموذج الأول": [
-                    {
-                        q: "أي من الأجهزة التالية يُعد من وحدات الإدخال في الحاسوب؟",
-                        options: ["الطابعة (Printer)", "الفأرة (Mouse)", "الشاشة (Monitor)", "السماعات (Speakers)"],
-                        correct: 1
-                    },
-                    {
-                        q: "ما الاختصار المستخدم لنسخ النص المحدد في نظام ويندوز؟",
-                        options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
-                        correct: 2
-                    },
-                    {
-                        q: "أي نوع من الذاكرة يفقد بياناته بمجرد انقطاع التيار الكهربائي؟",
-                        options: ["القرص الصلب (HDD)", "ذاكرة القراءة فقط (ROM)", "ذاكرة الوصول العشوائي (RAM)", "ذاكرة الفلاش (USB)"],
-                        correct: 2
-                    }
-                ],
-                "النموذج الثاني": [
-                    {
-                        q: "ما الوظيفة الأساسية لجدار الحماية (Firewall)؟",
-                        options: ["تسريع سرعة الإنترنت", "مراقبة وحماية حركة البيانات في الشبكة", "تنظيف القرص الصلب", "ضغط الملفات الكبيرة"],
-                        correct: 1
-                    },
-                    {
-                        q: "أي برنامج من حزمة أوفيس يُستخدم لإنشاء الجداول الحسابية؟",
-                        options: ["Microsoft Word", "Microsoft PowerPoint", "Microsoft Excel", "Microsoft Access"],
-                        correct: 2
-                    },
-                    {
-                        q: "ما المقصود بالتصيد الإلكتروني (Phishing)؟",
-                        options: ["تحديث نظام التشغيل تلقائياً", "محاولة خداع المستخدم لسرقة بياناته الحساسة", "نسخ احتياطي للسحابة", "تشفير الملفات الشخصية"],
-                        correct: 1
-                    }
-                ]
+                icon: "💻",
+                desc: "أساسيات الحاسوب، أنظمة التشغيل، شبكات الإنترنت، وأمن المعلومات وحزم التطبيقات.",
+                models: {
+                    "النموذج الأول": [
+                        {
+                            q: "أي من الأجهزة التالية يُعد من وحدات الإدخال في الحاسوب؟",
+                            options: ["الطابعة (Printer)", "الفأرة (Mouse)", "الشاشة (Monitor)", "السماعات (Speakers)"],
+                            correct: 1
+                        },
+                        {
+                            q: "ما الاختصار المستخدم لنسخ النص المحدد في نظام ويندوز؟",
+                            options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+                            correct: 2
+                        },
+                        {
+                            q: "أي نوع من الذاكرة يفقد بياناته بمجرد انقطاع التيار الكهربائي؟",
+                            options: ["القرص الصلب (HDD)", "ذاكرة القراءة فقط (ROM)", "ذاكرة الوصول العشوائي (RAM)", "ذاكرة الفلاش (USB)"],
+                            correct: 2
+                        }
+                    ],
+                    "النموذج الثاني": [
+                        {
+                            q: "ما الوظيفة الأساسية لجدار الحماية (Firewall)؟",
+                            options: ["تسريع سرعة الإنترنت", "مراقبة وحماية حركة البيانات في الشبكة", "تنظيف القرص الصلب", "ضغط الملفات الكبيرة"],
+                            correct: 1
+                        },
+                        {
+                            q: "أي برنامج من حزمة أوفيس يُستخدم لإنشاء الجداول الحسابية؟",
+                            options: ["Microsoft Word", "Microsoft PowerPoint", "Microsoft Excel", "Microsoft Access"],
+                            correct: 2
+                        },
+                        {
+                            q: "ما المقصود بالتصيد الإلكتروني (Phishing)؟",
+                            options: ["تحديث نظام التشغيل تلقائياً", "محاولة خداع المستخدم لسرقة بياناته الحساسة", "نسخ احتياطي للسحابة", "تشفير الملفات الشخصية"],
+                            correct: 1
+                        }
+                    ]
+                }
             },
             "اللغة العربية": {
-                "النموذج الأول": [
-                    {
-                        q: "ما إعراب كلمة (المجتهدُ) في جملة: (نجحَ الطالبُ المجتهدُ)؟",
-                        options: ["فاعل مرفوع", "نعت (صفة) مرفوع وعلامة رفعه الضمة", "مفعول به منصوب", "خبر مرفوع"],
-                        correct: 1
-                    },
-                    {
-                        q: "أي الكلمات التالية همزتها همزة وصل؟",
-                        options: ["أحمد", "إسلام", "استخرج", "أخذ"],
-                        correct: 2
-                    },
-                    {
-                        q: "أي الجمل التالية مكتوبة بشكل صحيح لغوياً؟",
-                        options: ["إنّ المؤمنون إخوة", "إنّ المؤمنين إخوةٌ", "إنّ المؤمنين إخوةً", "إنّ المؤمنون إخوةً"],
-                        correct: 1
-                    }
-                ],
-                "النموذج الثاني": [
-                    {
-                        q: "اختر الكتابة الإملائية الصحيحة للكلمة في: (يجب أن _____ بالعمل مبكراً):",
-                        options: ["تبدء", "تبدأ", "تبدئ", "تبدا"],
-                        correct: 1
-                    },
-                    {
-                        q: "ما جمع كلمة (امرأة) في اللغة العربية؟",
-                        options: ["امرآت", "نساء", "مروءات", "مرايا"],
-                        correct: 1
-                    },
-                    {
-                        q: "الفعل (يكتبون) من الأفعال الخمسة، وعلامة رفعه هي:",
-                        options: ["الضمة الظاهرة", "الواو", "ثبوت النون", "الألف"],
-                        correct: 2
-                    }
-                ]
+                icon: "📚",
+                desc: "قواعد الإملاء والنحو والصرف، الإعراب، الأخطاء الشائعة، ومهارات التعبير السليم.",
+                models: {
+                    "النموذج الأول": [
+                        {
+                            q: "ما إعراب كلمة (المجتهدُ) في جملة: (نجحَ الطالبُ المجتهدُ)؟",
+                            options: ["فاعل مرفوع", "نعت (صفة) مرفوع وعلامة رفعه الضمة", "مفعول به منصوب", "خبر مرفوع"],
+                            correct: 1
+                        },
+                        {
+                            q: "أي الكلمات التالية همزتها همزة وصل؟",
+                            options: ["أحمد", "إسلام", "استخرج", "أخذ"],
+                            correct: 2
+                        },
+                        {
+                            q: "أي الجمل التالية مكتوبة بشكل صحيح لغوياً؟",
+                            options: ["إنّ المؤمنون إخوة", "إنّ المؤمنين إخوةٌ", "إنّ المؤمنين إخوةً", "إنّ المؤمنون إخوةً"],
+                            correct: 1
+                        }
+                    ],
+                    "النموذج الثاني": [
+                        {
+                            q: "اختر الكتابة الإملائية الصحيحة للكلمة في: (يجب أن _____ بالعمل مبكراً):",
+                            options: ["تبدء", "تبدأ", "تبدئ", "تبدا"],
+                            correct: 1
+                        },
+                        {
+                            q: "ما جمع كلمة (امرأة) في اللغة العربية؟",
+                            options: ["امرآت", "نساء", "مروءات", "مرايا"],
+                            correct: 1
+                        },
+                        {
+                            q: "الفعل (يكتبون) من الأفعال الخمسة، وعلامة رفعه هي:",
+                            options: ["الضمة الظاهرة", "الواو", "ثبوت النون", "الألف"],
+                            correct: 2
+                        }
+                    ]
+                }
             },
             "اللغة الإنجليزية": {
-                "النموذج الأول": [
-                    {
-                        q: "She _____ to the college every morning.",
-                        options: ["go", "goes", "going", "gone"],
-                        correct: 1
-                    },
-                    {
-                        q: "They _____ studying English when I arrived.",
-                        options: ["was", "is", "were", "be"],
-                        correct: 2
-                    },
-                    {
-                        q: "Choose the correct plural form of 'child':",
-                        options: ["childs", "childes", "children", "childrens"],
-                        correct: 2
-                    }
-                ],
-                "النموذج الثاني": [
-                    {
-                        q: "What is the synonym of the word 'rapid'?",
-                        options: ["slow", "fast", "weak", "late"],
-                        correct: 1
-                    },
-                    {
-                        q: "If it rains tomorrow, we _____ stay at home.",
-                        options: ["will", "would", "did", "have"],
-                        correct: 0
-                    },
-                    {
-                        q: "This book is _____ than the one I read last week.",
-                        options: ["interesting", "more interesting", "most interesting", "interest"],
-                        correct: 1
-                    }
-                ]
+                icon: "🌐",
+                desc: "قواعد اللغة (Grammar)، القراءة الاستيعابية (Reading)، والمفردات الأساسية (Vocabulary).",
+                models: {
+                    "النموذج الأول": [
+                        {
+                            q: "She _____ to the college every morning.",
+                            options: ["go", "goes", "going", "gone"],
+                            correct: 1
+                        },
+                        {
+                            q: "They _____ studying English when I arrived.",
+                            options: ["was", "is", "were", "be"],
+                            correct: 2
+                        },
+                        {
+                            q: "Choose the correct plural form of 'child':",
+                            options: ["childs", "childes", "children", "childrens"],
+                            correct: 2
+                        }
+                    ],
+                    "النموذج الثاني": [
+                        {
+                            q: "What is the synonym of the word 'rapid'?",
+                            options: ["slow", "fast", "weak", "late"],
+                            correct: 1
+                        },
+                        {
+                            q: "If it rains tomorrow, we _____ stay at home.",
+                            options: ["will", "would", "did", "have"],
+                            correct: 0
+                        },
+                        {
+                            q: "This book is _____ than the one I read last week.",
+                            options: ["interesting", "more interesting", "most interesting", "interest"],
+                            correct: 1
+                        }
+                    ]
+                }
             }
         };
 
         let currentSubject = "";
         let currentModel = "";
 
+        function renderCards() {
+            cardsContainer.innerHTML = Object.entries(examsData).map(([subject, data]) => {
+                const buttons = Object.keys(data.models)
+                    .map(model => `<button type="button" onclick="openExam('${subject}', '${model}')">${model}</button>`)
+                    .join("");
+
+                return `
+                    <div class="card">
+                        <div>
+                            <div class="emo">${data.icon}</div>
+                            <h3>${subject}</h3>
+                            <p>${data.desc}</p>
+                        </div>
+                        <div>
+                            <label><strong>اختر النموذج:</strong></label>
+                            <div class="buttons-box">${buttons}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
         function openExam(subject, modelName) {
             currentSubject = subject;
             currentModel = modelName;
 
-            const homeView = document.getElementById("home-view");
-            const examView = document.getElementById("exam-view");
-            const examTitle = document.getElementById("exam-title");
-            const questionsContainer = document.getElementById("questions-container");
-            const resultBox = document.getElementById("result-box");
-
-            examTitle.textContent = `${subject} — ${modelName}`;
+            const questions = examsData[subject]?.models?.[modelName] || [];
+            document.getElementById("exam-title").textContent = `${subject} — ${modelName}`;
             resultBox.style.display = "none";
             resultBox.innerHTML = "";
-            questionsContainer.innerHTML = "";
 
-            const questions = (examsData[subject] && examsData[subject][modelName]) || [];
+            questionsContainer.innerHTML = questions.map((item, qIndex) => {
+                const options = item.options.map((optText, optIndex) => `
+                    <label class="option-label">
+                        <input type="radio" name="question_${qIndex}" value="${optIndex}">
+                        <span>${optText}</span>
+                    </label>
+                `).join("");
 
-            questions.forEach((item, qIndex) => {
-                const qCard = document.createElement("div");
-                qCard.className = "question-card";
-
-                const qTitle = document.createElement("div");
-                qTitle.className = "question-title";
-                qTitle.textContent = `${qIndex + 1}. ${item.q}`;
-                qCard.appendChild(qTitle);
-
-                const optionsList = document.createElement("div");
-                optionsList.className = "options-list";
-
-                item.options.forEach((optText, optIndex) => {
-                    const label = document.createElement("label");
-                    label.className = "option-label";
-                    label.id = `q${qIndex}_opt${optIndex}`;
-
-                    const radio = document.createElement("input");
-                    radio.type = "radio";
-                    radio.name = `question_${qIndex}`;
-                    radio.value = optIndex;
-
-                    const span = document.createElement("span");
-                    span.textContent = optText;
-
-                    label.appendChild(radio);
-                    label.appendChild(span);
-                    optionsList.appendChild(label);
-                });
-
-                qCard.appendChild(optionsList);
-                questionsContainer.appendChild(qCard);
-            });
+                return `
+                    <div class="question-card" data-correct="${item.correct}">
+                        <div class="question-title">${qIndex + 1}. ${item.q}</div>
+                        <div class="options-list">${options}</div>
+                    </div>
+                `;
+            }).join("");
 
             homeView.style.display = "none";
             examView.style.display = "block";
@@ -585,62 +695,51 @@
         function gradeExam(event) {
             event.preventDefault();
 
-            const questions = (examsData[currentSubject] && examsData[currentSubject][currentModel]) || [];
-            if (questions.length === 0) return;
+            const cards = [...questionsContainer.querySelectorAll(".question-card")];
+            if (!cards.length) return;
 
             let score = 0;
             let unanswered = 0;
 
-            questions.forEach((item, qIndex) => {
-                const selected = document.querySelector(`input[name="question_${qIndex}"]:checked`);
+            cards.forEach((card, qIndex) => {
+                const correctIndex = Number(card.dataset.correct);
+                const labels = [...card.querySelectorAll(".option-label")];
+                labels.forEach(lbl => lbl.classList.remove("option-correct", "option-wrong"));
+                labels[correctIndex]?.classList.add("option-correct");
 
-                // إزالة أي تلوين سابق قبل إعادة الحساب
-                item.options.forEach((_, optIndex) => {
-                    const lbl = document.getElementById(`q${qIndex}_opt${optIndex}`);
-                    lbl.classList.remove("option-correct", "option-wrong");
-                });
-
-                // تمييز الإجابة الصحيحة بالأخضر دائماً
-                const correctLabel = document.getElementById(`q${qIndex}_opt${item.correct}`);
-                correctLabel.classList.add("option-correct");
-
+                const selected = card.querySelector(`input[name="question_${qIndex}"]:checked`);
                 if (!selected) {
                     unanswered++;
                 } else {
-                    const chosenIndex = parseInt(selected.value, 10);
-                    if (chosenIndex === item.correct) {
-                        score++;
-                    } else {
-                        const wrongLabel = document.getElementById(`q${qIndex}_opt${chosenIndex}`);
-                        wrongLabel.classList.add("option-wrong");
-                    }
+                    const chosenIndex = Number(selected.value);
+                    if (chosenIndex === correctIndex) score++;
+                    else labels[chosenIndex]?.classList.add("option-wrong");
                 }
             });
 
-            const total = questions.length;
+            const total = cards.length;
             const percentage = Math.round((score / total) * 100);
-            const resultBox = document.getElementById("result-box");
+            const note = unanswered > 0
+                ? `<div style="font-size: 14px; font-weight: 500; margin-top: 6px;">ملاحظة: يوجد ${unanswered} سؤال لم تقم بالإجابة عنه.</div>`
+                : "";
 
             resultBox.className = "result-box " + (percentage >= 50 ? "result-pass" : "result-fail");
-            resultBox.innerHTML = `
-                نتيجتك: ${score} من ${total} (${percentage}%)
-                ${unanswered > 0 ? `<div style="font-size: 14px; font-weight: 500; margin-top: 6px;">ملاحظة: يوجد ${unanswered} سؤال لم تقم بالإجابة عنه.</div>` : ""}
-            `;
+            resultBox.innerHTML = `نتيجتك: ${score} من ${total} (${percentage}%)${note}`;
             resultBox.style.display = "block";
             resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
         function resetCurrentExam() {
-            if (currentSubject && currentModel) {
-                openExam(currentSubject, currentModel);
-            }
+            if (currentSubject && currentModel) openExam(currentSubject, currentModel);
         }
 
         function showHome() {
-            document.getElementById("exam-view").style.display = "none";
-            document.getElementById("home-view").style.display = "block";
+            examView.style.display = "none";
+            homeView.style.display = "block";
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
+
+        renderCards();
     </script>
 </body>
 </html>
