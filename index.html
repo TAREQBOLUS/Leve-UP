@@ -417,6 +417,19 @@
         }
 
         @media (max-width: 768px) {
+            .header1 {
+                padding: 10px 4%;
+                margin-bottom: 18px;
+            }
+
+            .header-right {
+                gap: 10px;
+            }
+
+            .my_logo {
+                width: 82px;
+            }
+
             .menu-toggle {
                 display: inline-block;
             }
@@ -467,8 +480,146 @@
                 color: #ffffff;
             }
 
-            #exam-view {
+            main {
+                padding: 0 10px 24px;
+            }
+
+            .hero-panel {
+                width: 100% !important;
+                padding: 16px 12px 24px !important;
+            }
+
+            .hero-title {
+                max-width: 100%;
+            }
+
+            .hero-description {
+                margin: 14px 0 !important;
+                line-height: 1.7;
+            }
+
+            .title1 {
+                padding: 5px 8px 26px;
+            }
+
+            .title1 h2,
+            .title2 h2 {
+                font-size: clamp(1.5rem, 7vw, 2rem) !important;
+                line-height: 1.35;
+            }
+
+            .title1 p {
+                line-height: 1.8;
+            }
+
+            .div1,
+            .div2 {
+                gap: 14px;
+            }
+
+            .div2 {
+                margin-top: 24px;
+            }
+
+            .card,
+            .div22 {
+                max-width: 100%;
+                min-height: 0;
                 padding: 18px;
+            }
+
+            .buttons-box {
+                flex-wrap: wrap;
+            }
+
+            #exam-view {
+                width: 100%;
+                padding: 16px 12px;
+            }
+
+            .exam-header h2 {
+                font-size: 20px;
+                line-height: 1.5;
+            }
+
+            .question-card {
+                padding: 14px;
+            }
+
+            .question-title {
+                font-size: 16px;
+                line-height: 1.6;
+                overflow-wrap: anywhere;
+            }
+
+            .option-label {
+                align-items: flex-start;
+                padding: 10px;
+            }
+
+            .option-label input[type="radio"] {
+                flex: 0 0 18px;
+                margin-top: 3px;
+            }
+
+            .option-label span {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .exam-actions {
+                flex-direction: column;
+            }
+
+            .exam-actions button,
+            .exam-header .btn-secondary {
+                width: 100%;
+            }
+
+            .result-box {
+                padding: 14px;
+                font-size: 17px;
+                overflow-wrap: anywhere;
+            }
+
+            footer {
+                padding: 16px 12px;
+            }
+
+            footer p {
+                max-width: 100%;
+                line-height: 1.7;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header1 {
+                padding: 8px 12px;
+            }
+
+            .my_logo {
+                width: 68px;
+            }
+
+            .hero-title {
+                margin: 12px 0 8px !important;
+                padding: 10px 12px !important;
+                font-size: 14px !important;
+                line-height: 1.6;
+            }
+
+            .hero-title span {
+                font-size: 15px !important;
+            }
+
+            .card,
+            .div22 {
+                padding: 16px;
+            }
+
+            .buttons-box {
+                gap: 8px;
             }
         }
     </style>
@@ -507,13 +658,13 @@
     <main>
 
         <div align="center" >
-            <div align="center" style="padding: 20px 0 40px;  background-color: #d3dbf5ec; border-radius: 15px; width: 80%; margin-bottom: 40px; border: 2px solid #6366f1;">
+            <div align="center" class="hero-panel" style="padding: 20px 0 40px;  background-color: #d3dbf5ec; border-radius: 15px; width: 80%; margin-bottom: 40px; border: 2px solid #6366f1;">
                 <div>
-                    <h1 style=" font-size: 15px; font-weight: 700; color: #ffffff; background-color: #6366f1; padding: 12px 20px; margin: 20px 10px 10px; border-radius: 25px; display: inline-block;">
+                    <h1 class="hero-title" style=" font-size: 15px; font-weight: 700; color: #ffffff; background-color: #6366f1; padding: 12px 20px; margin: 20px 10px 10px; border-radius: 25px; display: inline-block;">
                      موقع <span style="font-size: 17px; color: #ffe347">Level UP</span> التدريبي التابع لكلية تدريب عمان ATC
                     </h1>
 
-                    <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 15px 100px; ">
+                    <h3 class="hero-description" style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 15px 100px; ">
                         يساعدك هذا الموقع البسيط على التدريب لامتحانات المستوى عبر نماذج أسئلة تفاعلية مع تصحيح فوري، بالإضافة إلى التعرّف على المواد والتخصصات المتاحة.
                     </h3>
 
