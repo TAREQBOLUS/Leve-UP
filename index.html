@@ -149,7 +149,12 @@
 
         .title1 {
             text-align: center;
-            padding: 10px 0 40px;
+            padding: 5px 0 40px;
+        }
+
+            .title2 {
+            text-align: center;
+            margin-top: 40px;
         }
 
         .div1 {
@@ -160,6 +165,31 @@
             align-items: stretch;
             max-width: 1200px;
             margin: 0 auto;
+        }
+
+        .div2{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin-top: 40px;
+        }
+
+        .div22{
+            background-color: #ffffff;
+            padding: 25px 25px 25px 30px;
+            width: 100%;
+            max-width: 350px;
+            min-height: 300px;
+            border-radius: 15px;
+            border: 2px solid #6366f1;
+            border-top-width: 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease;
+            flex-direction: column;
+            text-align: right;
+
         }
 
         .card {
@@ -185,6 +215,17 @@
 
         .emo {
             background-color: #f8fafc;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .emo2 {
+            background-color: #d6e8fa;
             border-radius: 20px;
             display: inline-flex;
             align-items: center;
@@ -454,14 +495,117 @@
     </header>
 
     <main>
+
+        <div align="center" >
+            <div align="center" style="padding: 20px 0 40px;  background-color: #d3dbf5ec; border-radius: 15px; width: 80%; margin-bottom: 40px; border: 2px solid #6366f1;">
+                <div>
+                    <h1 style=" font-size: 15px; font-weight: 700; color: #ffffff; background-color: #6366f1; padding: 12px 20px; margin: 20px 10px 10px; border-radius: 25px; display: inline-block;">
+                     موقع <span style="font-size: 17px; color: #ffe347">Level UP</span> التدريبي التابع لكلية تدريب عمان ATC
+                    </h1>
+
+                    <h3 style="font-size: 16px; font-weight: 700; color: #1e293b; margin: 15px 100px; ">
+                        يساعدك هذا الموقع البسيط على التدريب لامتحانات المستوى عبر نماذج أسئلة تفاعلية مع تصحيح فوري، بالإضافة إلى التعرّف على المواد والتخصصات المتاحة.
+                    </h3>
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+
         <div id="home-view">
             <div class="title1">
-                <span style="background-color: #6e70f8cb; padding: 5px 12px; border-radius: 20px; font-size: 18px; font-weight:600;">امتحانات المستوى</span>
-                <h2 style="padding: 20px 20px 10px; font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
+                <h2 style=" font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
                 <p style="font-weight: 500;">استعد لاجتياز امتحانات المستوى في متطلبات كلية تدريب عمان (ATC) عبر نماذج تدريبية تحاكي الاختبارات الفعلية.</p>
             </div>
 
             <div class="div1" id="cards-container"></div>
+        </div>
+
+        <br><br><br>
+
+
+        <div align="center">
+
+            <div class="title2">
+                <h2 style="font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
+            </div>
+
+
+            <div  class="div2">
+
+                <div class="div22">
+                    <span class="emo2">
+                        🛡️
+                    </span>
+<br>
+                    <h3>
+                       الأمن السيبراني
+                    </h3>
+                </div>
+
+
+                <div class="div22">
+                    <span class="emo2">
+                        🔌
+                    </span>
+<br>
+                     <h3>
+                       شبكات
+                    </h3>
+                </div >
+
+
+                <div class="div22">
+                    <span class="emo2">
+                        🤖
+                    </span>
+<br>
+                    <h3>
+                       ذكاء اصطناعي
+                    </h3>
+                </div>
+
+
+                <div class="div22">
+                    <span class="emo2">
+                        💼
+                    </span>
+<br>
+                    <h3>
+                       ممارسة مهنية
+                    </h3>
+                </div>
+
+
+                <div class="div22">
+                    <span class="emo2">
+                        🌟
+                    </span>
+<br>
+                    <h3>
+                       مهارات حياتية
+                    </h3>
+                </div>
+
+
+                <div class="div22">
+                    <span class="emo2">
+                        🧩
+                    </span>
+<br>
+                    <h3>
+                        تطوير مواقع
+                    </h3>
+
+
+                </div>
+
+
+            </div>
         </div>
 
         <section id="exam-view">
@@ -484,8 +628,20 @@
     </main>
 
     <footer>
-        <p>كلية تدريب عمان ATC</p>
+        <p style="font-size: 20px; font-weight: 600; padding: 12px 20px;  display: inline-block;">
+            كلية تدريب عمان ATC — منصة امتحانات المستوى وباقي المواد 
+           
+        </p>
+
+        <p>
+            صممنا الموقع مش لمساعدة الطالب بس لانو عنا مشروع ولازم نقدمه
+        </p>
     </footer>
+
+
+
+
+
 
     <script>
         const navMenu = document.getElementById("nav-menu");
