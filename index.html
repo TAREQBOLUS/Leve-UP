@@ -197,7 +197,9 @@
             border-top-width: 5px;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
             transition: box-shadow 0.3s ease-in-out, transform 0.3s ease;
+            display: flex;
             flex-direction: column;
+            gap: 0;
             text-align: right;
 
         }
@@ -238,6 +240,7 @@
             background-color: #d6e8fa;
             border-radius: 20px;
             display: inline-flex;
+            align-self: flex-start;
             align-items: center;
             justify-content: center;
             padding: 0 6px;
@@ -245,15 +248,22 @@
             margin-bottom: 15px;
         }
 
-        .card h3 {
+        .card h3,
+        .div22 h3 {
             margin-bottom: 10px;
             color: #1e293b;
         }
 
-        .card p {
+        .card p,
+        .div22 p {
             color: #334155;
             line-height: 1.6;
             margin-bottom: 20px;
+        }
+
+        .div22 h4 {
+            font-size: inherit;
+            margin: 0;
         }
 
         .buttons-box {
@@ -720,10 +730,17 @@
                     <span class="emo2">
                         🛡️
                     </span>
-<br>
                     <h3>
                        الأمن السيبراني
                     </h3>
+                    <p>تعرّف على حماية الأجهزة والبيانات، واكتشف أبرز التهديدات الرقمية وطرق الوقاية منها.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('الأمن السيبراني', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('الأمن السيبراني', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
                 </div>
 
 
@@ -731,10 +748,18 @@
                     <span class="emo2">
                         🌐
                     </span>
-<br>
                      <h3>
                        شبكات
                     </h3>
+                    <p>تعرّف على كيفية اتصال الأجهزة وتبادل البيانات، وأساسيات الشبكات والإنترنت.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('شبكات', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('شبكات', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
+
                 </div >
 
 
@@ -742,10 +767,17 @@
                     <span class="emo2">
                         🤖
                     </span>
-<br>
                     <h3>
                        ذكاء اصطناعي
                     </h3>
+                    <p>اكتشف كيف تساعد الأنظمة الذكية على تحليل البيانات والتعرّف على الأنماط.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('ذكاء اصطناعي', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('ذكاء اصطناعي', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
                 </div>
 
 
@@ -753,10 +785,18 @@
                     <span class="emo2">
                         💼
                     </span>
-<br>
                     <h3>
                        ممارسة مهنية
                     </h3>
+                    <p>تعرّف على أخلاقيات العمل والتواصل الفعّال والسلامة والمسؤولية المهنية.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('ممارسة مهنية', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('ممارسة مهنية', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
+
                 </div>
 
 
@@ -764,10 +804,17 @@
                     <span class="emo2">
                         🌟
                     </span>
-<br>
                     <h3>
                        مهارات حياتية
                     </h3>
+                    <p>طوّر مهارات التواصل والعمل الجماعي وإدارة الوقت وحل المشكلات.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('مهارات حياتية', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('مهارات حياتية', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
                 </div>
 
 
@@ -775,11 +822,17 @@
                     <span class="emo2">
                         👨‍💻
                     </span>
-<br>
                     <h3>
                         تطوير مواقع
                     </h3>
-
+                    <p>تعرّف على أساسيات إنشاء صفحات الويب باستخدام HTML وCSS وJavaScript.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('تطوير مواقع', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('تطوير مواقع', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
 
                 </div>
 
