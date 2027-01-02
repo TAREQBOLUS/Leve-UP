@@ -157,16 +157,15 @@
             display: none;
         }
 
-        .title1 {
-            text-align: center;
-            padding: 5px 0 40px;
-        }
 
-            .title2 {
+        .title1,
+        .title2 {
             text-align: center;
             margin-top: 40px;
+            margin-bottom: 40px;
         }
 
+        .div2,
         .div1 {
             display: flex;
             flex-wrap: wrap;
@@ -177,32 +176,6 @@
             margin: 0 auto;
         }
 
-        .div2{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            max-width: 1200px;
-            margin-top: 40px;
-        }
-
-        .div22{
-            background-color: #ffffff;
-            padding: 25px 25px 25px 30px;
-            width: 100%;
-            max-width: 350px;
-            min-height: 300px;
-            border-radius: 15px;
-            border: 2px solid #6366f1;
-            border-top-width: 5px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            text-align: right;
-
-        }
 
         .card {
             background-color: #b4d0f5;
@@ -220,15 +193,36 @@
             justify-content: space-between;
         }
 
-        .card:hover {
+        .div22{
+            background-color: #ffffff;
+            padding: 25px 25px 25px 30px;
+            width: 100%;
+            max-width: 350px;
+            min-height: 300px;
+            border-radius: 15px;
+            border: 2px solid #6366f1;
+            border-top-width: 5px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: box-shadow 0.3s ease-in-out, transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            justify-content: space-between;
+
+        }
+
+        .card:hover,
+        .div22:hover {
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
             transform: translateY(-1px);
         }
 
-        .emo {
+        .emo,
+        .emo2 {
             background-color: #f8fafc;
             border-radius: 20px;
             display: inline-flex;
+            align-self: flex-start;
             align-items: center;
             justify-content: center;
             padding: 0 6px;
@@ -238,14 +232,6 @@
 
         .emo2 {
             background-color: #d6e8fa;
-            border-radius: 20px;
-            display: inline-flex;
-            align-self: flex-start;
-            align-items: center;
-            justify-content: center;
-            padding: 0 6px;
-            font-size: 25px;
-            margin-bottom: 15px;
         }
 
         .card h3,
@@ -643,7 +629,7 @@
             <nav>
                 <ul class="ul1" id="nav-menu">
                     <li><a href="#" onclick="showHome(); closeMenus(); return false;">الرئيسية</a></li>
-                    <li><a href="#" onclick="showHome(); closeMenus(); return false;">امتحانات المستوى</a></li>
+                    <li><a href="tareq" onclick="showHome(); closeMenus(); return false;">امتحانات المستوى</a></li>
                     <li class="dropdown" id="subjects-dropdown">
                         <button type="button" class="dropdown-btn" onclick="toggleDropdown(event)">
                             <span>المواد والتخصصات</span>
@@ -692,14 +678,13 @@
                 <h2 style=" font-size: xx-large;">اختر المادة ونموذج الامتحان</h2>
                 <p style="font-weight: 500;">استعد لاجتياز امتحانات المستوى في متطلبات كلية تدريب عمان (ATC) عبر نماذج تدريبية تحاكي الاختبارات الفعلية.</p>
             </div>
-
             <div class="div1" id="cards-container"></div>
         </div>
 
         <section id="exam-view">
             <div class="exam-header">
                 <h2 id="exam-title">عنوان النموذج</h2>
-                <button type="button" class="btn-secondary" onclick="showHome()">← العودة إلى المواد</button>
+                <button type="button" class="btn-secondary" onclick="showHome()">العودة إلى المواد</button>
             </div>
 
             <form id="quiz-form" onsubmit="gradeExam(event)">
@@ -708,6 +693,7 @@
                 <div class="exam-actions">
                     <button type="submit" class="btn-primary">تصحيح الاختبار وعرض النتيجة</button>
                     <button type="button" class="btn-secondary" onclick="resetCurrentExam()">إعادة المحاولة</button>
+                    <button type="button" class="btn-secondary" onclick="showHome()">العودة إلى المواد</button>
                 </div>
             </form>
 
@@ -733,7 +719,7 @@
                     <h3>
                        الأمن السيبراني
                     </h3>
-                    <p>تعرّف على حماية الأجهزة والبيانات، واكتشف أبرز التهديدات الرقمية وطرق الوقاية منها.</p>
+                    <p>تعرف على حماية الأجهزة والبيانات، واكتشف أبرز التهديدات الرقمية وطرق الوقاية منها.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
@@ -751,7 +737,7 @@
                      <h3>
                        شبكات
                     </h3>
-                    <p>تعرّف على كيفية اتصال الأجهزة وتبادل البيانات، وأساسيات الشبكات والإنترنت.</p>
+                    <p>تعرف على كيفية اتصال الأجهزة وتبادل البيانات، وأساسيات الشبكات والإنترنت.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
@@ -770,7 +756,7 @@
                     <h3>
                        ذكاء اصطناعي
                     </h3>
-                    <p>اكتشف كيف تساعد الأنظمة الذكية على تحليل البيانات والتعرّف على الأنماط.</p>
+                    <p>اكتشف كيف تساعد الأنظمة الذكية على تحليل البيانات والتعرف على الأنماط.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
@@ -783,12 +769,12 @@
 
                 <div class="div22">
                     <span class="emo2">
-                        💼
+                        🛠️
                     </span>
                     <h3>
                        ممارسة مهنية
                     </h3>
-                    <p>تعرّف على أخلاقيات العمل والتواصل الفعّال والسلامة والمسؤولية المهنية.</p>
+                    <p>تعرف على أخلاقيات العمل والتواصل الفعال والسلامة والمسؤولية المهنية.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
@@ -807,7 +793,7 @@
                     <h3>
                        مهارات حياتية
                     </h3>
-                    <p>طوّر مهارات التواصل والعمل الجماعي وإدارة الوقت وحل المشكلات.</p>
+                    <p>طور مهارات التواصل والعمل الجماعي وإدارة الوقت وحل المشكلات.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
@@ -825,13 +811,49 @@
                     <h3>
                         تطوير مواقع
                     </h3>
-                    <p>تعرّف على أساسيات إنشاء صفحات الويب باستخدام HTML وCSS وJavaScript.</p>
+                    <p>تعرف على أساسيات إنشاء صفحات الويب باستخدام HTML وCSS وJavaScript.</p>
                     <h4>
                         اختر النموذج:
                     </h4>
                     <div class="buttons-box">
                         <button type="button" onclick="openExam('تطوير مواقع', 'النموذج الاول')">النموذج الأول</button>
                         <button type="button" onclick="openExam('تطوير مواقع', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
+
+                </div>
+
+                    <div class="div22">
+                    <span class="emo2">
+                        ⚖️
+                    </span>
+                    <h3>
+                       التربية الوطنية
+                    </h3>
+                    <p>تعرف على المواطنة والهوية الوطنية والحقوق والواجبات ومبادئ المشاركة المجتمعية.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('التربية الوطنية', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('التربية الوطنية', 'النموذج الثاني')">النموذج الثاني</button>
+                    </div>
+
+                </div>
+
+                    <div class="div22">
+                    <span class="emo2">
+                        💼
+                    </span>
+                    <h3>
+                       ريادة الاعمال
+                    </h3>
+                    <p>تعلم كيف تحول فكرة إلى مشروع، من تحديد الفرصة وإعداد خطة العمل إلى التسويق وإدارة المخاطر.</p>
+                    <h4>
+                        اختر النموذج:
+                    </h4>
+                    <div class="buttons-box">
+                        <button type="button" onclick="openExam('ريادة الاعمال', 'النموذج الاول')">النموذج الأول</button>
+                        <button type="button" onclick="openExam('ريادة الاعمال', 'النموذج الثاني')">النموذج الثاني</button>
                     </div>
 
                 </div>
